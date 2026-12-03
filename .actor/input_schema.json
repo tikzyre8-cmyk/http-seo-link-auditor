@@ -1,0 +1,94 @@
+{
+  "title": "HTTP Technical SEO, Broken Link & Redirect Auditor Input",
+  "description": "Audit web pages over pure HTTP for broken links, broken #fragment anchors, redirect chains/loops, canonicals, noindex directives, OpenGraph, JSON-LD, robots.txt, and llms.txt.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "One or more HTTP/HTTPS URLs to audit (e.g. https://example.com, https://your-site.com/sitemap.xml, or specific landing pages).",
+      "editor": "stringList",
+      "prefill": [
+        "https://example.com",
+        "https://docs.apify.com/platform"
+      ],
+      "default": [
+        "https://example.com",
+        "https://docs.apify.com/platform"
+      ],
+      "sectionCaption": "1. Target URLs & Crawl Scope",
+      "sectionDescription": "Provide seed URLs and control how deeply the auditor follows same-origin internal links."
+    },
+    "maxPages": {
+      "title": "Max Pages (Cost Cap)",
+      "type": "integer",
+      "description": "Maximum number of pages to audit across all start URLs. Acts as a strict Pay-Per-Event cost cap.",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "0 = audit only the exact URLs in Start URLs. 1+ = follow same-origin internal links breadth-first up to this depth.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "checkExternalLinks": {
+      "title": "Check External Links",
+      "type": "boolean",
+      "description": "Verify outbound external links on each audited page for 4xx/5xx errors and redirect chains (deduplicated across the run).",
+      "default": true,
+      "sectionCaption": "2. Link, Fragment & Compliance Checks",
+      "sectionDescription": "Customize link verification depth, #fragment anchor validation, and robots.txt handling."
+    },
+    "checkFragmentTargets": {
+      "title": "Verify #Fragment Anchor Targets",
+      "type": "boolean",
+      "description": "Check whether internal #fragment links (e.g. /docs#pricing) match a real id or name attribute on the target page.",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt During Crawl",
+      "type": "boolean",
+      "description": "Skip following discovered internal links disallowed by robots.txt (explicit Start URLs are still audited and flagged with robotsDisallowsPage).",
+      "default": true
+    },
+    "includeLinkDetails": {
+      "title": "Include Broken & Redirect Link Arrays",
+      "type": "boolean",
+      "description": "Include per-page arrays of brokenLinks, redirectingLinks, and brokenFragmentLinks. Disable for ultra-compact LLM/MCP summaries.",
+      "default": true,
+      "sectionCaption": "3. Output & Performance Controls",
+      "sectionDescription": "Tune concurrency, timeouts, and payload compactness."
+    },
+    "maxLinksPerPage": {
+      "title": "Max Links Checked Per Page",
+      "type": "integer",
+      "description": "Cap on unique outgoing links verified per page to keep large directory pages fast.",
+      "default": 100,
+      "minimum": 10,
+      "maximum": 1000
+    },
+    "concurrency": {
+      "title": "HTTP Concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent HTTP requests during crawling and link verification.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds.",
+      "default": 12000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  },
+  "required": ["startUrls"]
+}

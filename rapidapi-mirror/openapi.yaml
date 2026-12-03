@@ -1,0 +1,58 @@
+openapi: 3.1.0
+info:
+  title: HTTP Technical SEO, Broken Link & Redirect Auditor API
+  version: 1.0.0
+  description: Fast HTTP-first Technical SEO, broken link, #fragment anchor, redirect chain, canonical, JSON-LD, OpenGraph, robots.txt, and llms.txt auditor.
+servers:
+  - url: https://http-seo-link-auditor-api.workers.dev
+paths:
+  /v1/audit:
+    post:
+      summary: Audit one or more web pages for broken links, redirect chains, and technical SEO signals
+      operationId: auditWebsiteSeo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [startUrls]
+              properties:
+                startUrls:
+                  type: array
+                  items: { type: string }
+                  example: ["https://example.com", "https://www.iana.org/domains/reserved"]
+                maxPages:
+                  type: integer
+                  default: 20
+                maxDepth:
+                  type: integer
+                  default: 1
+                checkExternalLinks:
+                  type: boolean
+                  default: true
+                checkFragmentTargets:
+                  type: boolean
+                  default: true
+                respectRobotsTxt:
+                  type: boolean
+                  default: true
+                includeLinkDetails:
+                  type: boolean
+                  default: true
+      responses:
+        '200':
+          description: Audited pages and summary metrics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                  errors:
+                    type: array
+                    items: { type: object }
+                  pages:
+                    type: array
+                    items: { type: object }

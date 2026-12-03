@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "http-seo-link-auditor",
+  "title": "HTTP Technical SEO, Broken Link & Redirect Auditor",
+  "description": "Fast HTTP-first technical SEO, broken link, #fragment, and redirect chain auditor. Checks canonicals, noindex, JSON-LD, OpenGraph, robots.txt, and llms.txt in 128 MB RAM with MCP-ready JSON.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "categories": ["SEO_TOOLS", "DEVELOPER_TOOLS", "AI"],
+  "meta": {
+    "templateId": "ts-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

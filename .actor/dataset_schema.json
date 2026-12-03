@@ -1,0 +1,96 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "Audited URL" },
+      "finalUrl": { "type": "string", "title": "Final URL" },
+      "statusCode": { "type": "integer", "title": "HTTP Status Code" },
+      "redirectHops": { "type": "integer", "title": "Redirect Hops" },
+      "redirectChain": { "type": "array", "title": "Redirect Chain" },
+      "hasRedirectLoop": { "type": "boolean", "title": "Has Redirect Loop" },
+      "responseTimeMs": { "type": "integer", "title": "Response Time (ms)" },
+      "contentType": { "type": ["string", "null"], "title": "Content-Type" },
+      "contentLengthBytes": { "type": ["integer", "null"], "title": "Content Length (Bytes)" },
+      "seoScore": { "type": "integer", "title": "SEO Score (0-100)" },
+      "title": { "type": ["string", "null"], "title": "Page Title" },
+      "titleLength": { "type": "integer", "title": "Title Length" },
+      "metaDescription": { "type": ["string", "null"], "title": "Meta Description" },
+      "metaDescriptionLength": { "type": "integer", "title": "Meta Description Length" },
+      "canonicalUrl": { "type": ["string", "null"], "title": "Canonical URL" },
+      "canonicalStatus": { "type": "string", "title": "Canonical Status" },
+      "metaRobots": { "type": ["string", "null"], "title": "Meta Robots" },
+      "xRobotsTag": { "type": ["string", "null"], "title": "X-Robots-Tag" },
+      "isIndexable": { "type": "boolean", "title": "Indexable" },
+      "lang": { "type": ["string", "null"], "title": "HTML Lang" },
+      "h1Count": { "type": "integer", "title": "H1 Count" },
+      "h1Texts": { "type": "array", "title": "H1 Texts" },
+      "h2Count": { "type": "integer", "title": "H2 Count" },
+      "wordCount": { "type": "integer", "title": "Word Count" },
+      "imagesTotal": { "type": "integer", "title": "Total Images" },
+      "imagesMissingAlt": { "type": "integer", "title": "Images Missing Alt" },
+      "ogTitle": { "type": ["string", "null"], "title": "OG Title" },
+      "ogDescription": { "type": ["string", "null"], "title": "OG Description" },
+      "ogImage": { "type": ["string", "null"], "title": "OG Image" },
+      "twitterCard": { "type": ["string", "null"], "title": "Twitter Card" },
+      "jsonLdTypes": { "type": "array", "title": "JSON-LD Types" },
+      "hasInvalidJsonLd": { "type": "boolean", "title": "Invalid JSON-LD" },
+      "hasRobotsTxt": { "type": "boolean", "title": "Has robots.txt" },
+      "robotsDisallowsPage": { "type": "boolean", "title": "Disallowed by robots.txt" },
+      "hasLlmsTxt": { "type": "boolean", "title": "Has llms.txt" },
+      "internalLinksCount": { "type": "integer", "title": "Internal Links" },
+      "externalLinksCount": { "type": "integer", "title": "External Links" },
+      "brokenLinksCount": { "type": "integer", "title": "Broken Links" },
+      "redirectingLinksCount": { "type": "integer", "title": "Redirecting Links" },
+      "brokenFragmentLinksCount": { "type": "integer", "title": "Broken #Fragments" },
+      "brokenLinks": { "type": "array", "title": "Broken Link Details" },
+      "redirectingLinks": { "type": "array", "title": "Redirecting Link Details" },
+      "brokenFragmentLinks": { "type": "array", "title": "Broken #Fragment Details" },
+      "issuesCount": { "type": "integer", "title": "Total Issues" },
+      "criticalIssuesCount": { "type": "integer", "title": "Critical Issues" },
+      "issues": { "type": "array", "title": "Audit Issues" },
+      "depth": { "type": "integer", "title": "Crawl Depth" },
+      "auditedAt": { "type": "string", "title": "Audited At" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "SEO & Link Audit Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "statusCode",
+          "seoScore",
+          "redirectHops",
+          "brokenLinksCount",
+          "brokenFragmentLinksCount",
+          "isIndexable",
+          "canonicalStatus",
+          "title",
+          "h1Count",
+          "imagesMissingAlt",
+          "hasLlmsTxt",
+          "responseTimeMs"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "statusCode": { "label": "Status", "format": "number" },
+          "seoScore": { "label": "SEO Score", "format": "number" },
+          "redirectHops": { "label": "Redirects", "format": "number" },
+          "brokenLinksCount": { "label": "Broken Links", "format": "number" },
+          "brokenFragmentLinksCount": { "label": "Broken #Anchors", "format": "number" },
+          "isIndexable": { "label": "Indexable", "format": "boolean" },
+          "canonicalStatus": { "label": "Canonical", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "h1Count": { "label": "H1s", "format": "number" },
+          "imagesMissingAlt": { "label": "Missing Alt", "format": "number" },
+          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "responseTimeMs": { "label": "Time (ms)", "format": "number" }
+        }
+      }
+    }
+  }
+}

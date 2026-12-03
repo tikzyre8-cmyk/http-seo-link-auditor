@@ -1,0 +1,23 @@
+{
+  "name": "http-seo-link-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast HTTP-first Technical SEO, Broken Link, Fragment & Redirect Chain Auditor with robots.txt, llms.txt, JSON-LD, and MCP-ready JSON output.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
